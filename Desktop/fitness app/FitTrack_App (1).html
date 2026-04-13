@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitTrack — Precision Fitness Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0f1117;
+      --bg2:       #161b26;
+      --bg3:       #1d2333;
+      --card:      #1a2030;
+      --card2:     #212840;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.12);
+      --text:      #e8eaf0;
+      --muted:     #8892a4;
+      --muted2:    #5a6478;
+      --accent:    #4f8ef7;
+      --accent2:   #7c5af5;
+      --green:     #27c98f;
+      --orange:    #f5832a;
+      --red:       #e8445a;
+      --yellow:    #f0b429;
+      --grad1:     linear-gradient(135deg,#4f8ef7,#7c5af5);
+      --grad2:     linear-gradient(135deg,#27c98f,#4f8ef7);
+      --grad3:     linear-gradient(135deg,#f5832a,#f0b429);
+      --shadow:    0 8px 32px rgba(0,0,0,0.5);
+      --shadow2:   0 2px 12px rgba(0,0,0,0.3);
+      --r:         16px;
+      --r2:        12px;
+      --r3:        8px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    /* ── TEXTURE OVERLAY ── */
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' x='0' y='0' fill='rgba(255,255,255,0.012)'/%3E%3Crect width='1' height='1' x='2' y='2' fill='rgba(255,255,255,0.012)'/%3E%3C/svg%3E");
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* ── PAGES ── */
+    .page{position:relative;z-index:1;}
+    .page.hidden{display:none!important;}
+
+    /* ════════════════════════════════════
+       LOGIN PAGE
+    ════════════════════════════════════ */
+    #page-login{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      background:
+        radial-gradient(ellipse 800px 500px at 20% 0%,rgba(79,142,247,0.08),transparent 60%),
+        radial-gradient(ellipse 600px 600px at 80% 100%,rgba(124,90,245,0.07),transparent 60%),
+        var(--bg);
+    }
+
+    .login-shell{
+      width:100%;max-width:960px;
+      display:grid;
+      grid-template-columns:1fr 400px;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow), 0 0 0 1px var(--border2);
+      min-height:580px;
+    }
+    @media(max-width:720px){
+      .login-shell{grid-template-columns:1fr;}
+      .login-left{display:none;}
+    }
+
+    /* Left hero */
+    .login-left{
+      background:
+        radial-gradient(ellipse 70% 60% at 25% 25%,rgba(79,142,247,0.15),transparent),
+        radial-gradient(ellipse 50% 50% at 80% 80%,rgba(39,201,143,0.1),transparent),
+        linear-gradient(160deg,#0e1520 0%,#121c2e 50%,#0c1219 100%);
+      padding:44px;
+      display:flex;
+      flex-direction:column;
+      gap:32px;
+      position:relative;
+      overflow:hidden;
+      border-right:1px solid var(--border);
+    }
+    .login-left::after{
+      content:'';
+      position:absolute;
+      bottom:-80px;right:-80px;
+      width:300px;height:300px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(79,142,247,0.12),transparent 70%);
+    }
+
+    .ll-logo{
+      display:flex;align-items:center;gap:12px;
+      position:relative;z-index:1;
+    }
+    .ll-logo-mark{
+      width:44px;height:44px;
+      border-radius:14px;
+      background:var(--grad1);
+      display:grid;place-items:center;
+      font-size:20px;
+      box-shadow:0 8px 20px rgba(79,142,247,0.35);
+      flex-shrink:0;
+    }
+    .ll-logo-name{
+      font-family:'DM Serif Display',serif;
+      font-size:22px;
+      letter-spacing:0.02em;
+    }
+    .ll-logo-tag{
+      font-size:11px;
+      color:var(--muted);
+      font-weight:400;
+      display:block;
+      font-family:'DM Sans',sans-serif;
+      margin-top:1px;
+    }
+
+    .ll-headline{
+      position:relative;z-index:1;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .ll-headline h1{
+      font-family:'DM Serif Display',serif;
+      font-size:36px;
+      line-height:1.2;
+      margin-bottom:14px;
+      color:#eef0f8;
+    }
+    .ll-headline h1 em{
+      font-style:italic;
+      background:var(--grad2);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .ll-headline p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+    }
+
+    .ll-metrics{
+      position:relative;z-index:1;
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+    }
+    .ll-metric{
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      border-radius:var(--r2);
+      padding:14px;
+    }
+    .ll-metric .val{
+      font-family:'Space Mono',monospace;
+      font-size:22px;
+      font-weight:700;
+      background:var(--grad1);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      margin-bottom:4px;
+    }
+    .ll-metric .lab{
+      font-size:10px;
+      color:var(--muted2);
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+    }
+
+    /* Right form panel */
+    .login-right{
+      background:var(--card);
+      padding:44px 40px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:0;
+    }
+
+    .lr-title{
+      font-family:'DM Serif Display',serif;
+      font-size:28px;
+      margin-bottom:6px;
+      color:var(--text);
+    }
+    .lr-sub{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:28px;
+      line-height:1.5;
+    }
+
+    .tab-toggle{
+      display:flex;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      border-radius:var(--r3);
+      padding:3px;
+      margin-bottom:24px;
+    }
+    .tab-toggle button{
+      flex:1;
+      padding:9px;
+      border:none;
+      border-radius:6px;
+      background:transparent;
+      color:var(--muted);
+      font-family:'DM Sans',sans-serif;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s;
+    }
+    .tab-toggle button.active{
+      background:var(--grad1);
+      color:#fff;
+      box-shadow:0 2px 12px rgba(79,142,247,0.3);
+    }
+
+    .f-group{margin-bottom:16px;}
+    .f-group label{
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      color:var(--muted2);
+      margin-bottom:7px;
+    }
+    .f-group input{
+      width:100%;
+      padding:12px 14px;
+      border-radius:var(--r3);
+      border:1px solid var(--border2);
+      background:rgba(255,255,255,0.04);
+      color:var(--text);
+      font-family:'DM Sans',sans-serif;
+      font-size:14px;
+      transition:border-color 0.2s,box-shadow 0.2s;
+    }
+    .f-group input:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(79,142,247,0.12);
+    }
+    .f-group input::placeholder{color:var(--muted2);}
+
+    .f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+    .btn-main{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:var(--r3);
+      background:var(--grad1);
+      color:#fff;
+      font-family:'DM Sans',sans-serif;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      letter-spacing:0.04em;
+      box-shadow:0 8px 24px rgba(79,142,247,0.35);
+      transition:filter 0.2s,transform 0.15s;
+      margin-top:6px;
+    }
+    .btn-main:hover{filter:brightness(1.1);transform:translateY(-1px);}
+    .btn-main:active{transform:translateY(0);}
+
+    .divider-text{
+      display:flex;align-items:center;gap:10px;
+      margin:18px 0;
+      font-size:11px;color:var(--muted2);
+    }
+    .divider-text::before,.divider-text::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    .social-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .btn-social-lg{
+      padding:11px;
+      border:1px solid var(--border2);
+      border-radius:var(--r3);
+      background:rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-family:'DM Sans',sans-serif;
+      font-size:13px;font-weight:500;
+      cursor:pointer;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:background 0.2s,border-color 0.2s;
+    }
+    .btn-social-lg:hover{background:rgba(255,255,255,0.07);border-color:var(--border2);}
+
+    .ln-foot{
+      font-size:12px;color:var(--muted2);
+      text-align:center;margin-top:18px;
+    }
+    .ln-foot a{color:var(--accent);text-decoration:none;font-weight:600;cursor:pointer;}
+
+    /* ════════════════════════════════════
+       MAIN APP
+    ════════════════════════════════════ */
+    #page-app{
+      background:
+        radial-gradient(ellipse 1000px 600px at -5% -10%,rgba(79,142,247,0.06),transparent 55%),
+        radial-gradient(ellipse 700px 700px at 110% 30%,rgba(124,90,245,0.05),transparent 55%),
+        var(--bg);
+    }
+
+    /* ── NAV ── */
+    .topnav{
+      position:sticky;top:0;z-index:200;
+      height:60px;
+      background:rgba(15,17,23,0.88);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      padding:0 28px;
+      display:flex;align-items:center;gap:16px;
+    }
+    .nav-brand{
+      display:flex;align-items:center;gap:10px;
+      text-decoration:none;color:var(--text);
+    }
+    .nav-mark{
+      width:32px;height:32px;
+      border-radius:10px;
+      background:var(--grad1);
+      display:grid;place-items:center;
+      font-size:14px;
+      box-shadow:0 4px 12px rgba(79,142,247,0.3);
+    }
+    .nav-name{
+      font-family:'DM Serif Display',serif;
+      font-size:18px;
+    }
+    .nav-sp{flex:1;}
+
+    .nav-pill{
+      display:flex;align-items:center;gap:7px;
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(39,201,143,0.1);
+      border:1px solid rgba(39,201,143,0.25);
+      font-size:11px;font-weight:600;
+      color:var(--green);
+    }
+    .nav-dot{
+      width:6px;height:6px;border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 6px var(--green);
+      animation:blink 2.2s infinite;
+    }
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+    .nav-avatar{
+      width:34px;height:34px;border-radius:50%;
+      background:var(--grad1);
+      display:grid;place-items:center;
+      font-size:13px;font-weight:700;color:#fff;
+      cursor:pointer;
+      border:2px solid transparent;
+      transition:border-color 0.2s;
+    }
+    .nav-avatar:hover{border-color:var(--accent);}
+
+    .btn-logout{
+      padding:7px 14px;
+      border:1px solid rgba(232,68,90,0.3);
+      border-radius:var(--r3);
+      background:rgba(232,68,90,0.08);
+      color:var(--red);
+      font-family:'DM Sans',sans-serif;
+      font-size:12px;font-weight:600;
+      cursor:pointer;
+      transition:background 0.2s;
+    }
+    .btn-logout:hover{background:rgba(232,68,90,0.15);}
+
+    /* ── MAIN WRAP ── */
+    .app-wrap{
+      max-width:1200px;margin:0 auto;
+      padding:32px 24px 80px;
+    }
+
+    /* ── HERO BANNER ── */
+    .app-hero{
+      background:
+        linear-gradient(135deg,rgba(79,142,247,0.12) 0%,rgba(124,90,245,0.08) 100%);
+      border:1px solid rgba(79,142,247,0.2);
+      border-radius:20px;
+      padding:32px 36px;
+      margin-bottom:28px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      align-items:center;
+      gap:24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .app-hero::before{
+      content:'';
+      position:absolute;right:-60px;top:-60px;
+      width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle,rgba(79,142,247,0.08),transparent 70%);
+    }
+    .hero-greeting{
+      font-size:12px;font-weight:600;
+      text-transform:uppercase;letter-spacing:0.1em;
+      color:var(--accent);
+      margin-bottom:8px;
+    }
+    .hero-h{
+      font-family:'DM Serif Display',serif;
+      font-size:28px;line-height:1.25;
+      margin-bottom:10px;
+    }
+    .hero-h span{
+      background:var(--grad1);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero-tags{
+      display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .htag{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 11px;border-radius:999px;
+      border:1px solid var(--border2);
+      background:rgba(255,255,255,0.04);
+      font-size:11px;font-weight:500;
+      color:var(--muted);
+    }
+    .htag-dot{width:5px;height:5px;border-radius:50%;background:var(--grad1);}
+    .hero-caution{
+      font-size:11px;color:var(--yellow);
+      margin-top:12px;
+      display:flex;align-items:center;gap:6px;
+    }
+    .hero-visual{
+      display:flex;align-items:center;justify-content:center;
+    }
+    .ring-vis svg{width:140px;height:140px;}
+
+    /* ── MAIN GRID ── */
+    .main-grid{
+      display:grid;
+      grid-template-columns:360px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+    @media(max-width:900px){.main-grid{grid-template-columns:1fr;}}
+
+    /* ── CARD ── */
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--r);
+      box-shadow:var(--shadow2);
+      overflow:hidden;
+    }
+    .card-hd{
+      padding:20px 22px 16px;
+      border-bottom:1px solid var(--border);
+      display:flex;align-items:flex-start;gap:12px;
+    }
+    .card-icon{
+      width:38px;height:38px;flex-shrink:0;
+      border-radius:12px;
+      display:grid;place-items:center;
+      font-size:16px;
+    }
+    .card-icon.blue{background:rgba(79,142,247,0.15);border:1px solid rgba(79,142,247,0.25);}
+    .card-icon.green{background:rgba(39,201,143,0.12);border:1px solid rgba(39,201,143,0.2);}
+    .card-icon.purple{background:rgba(124,90,245,0.12);border:1px solid rgba(124,90,245,0.2);}
+    .card-icon.orange{background:rgba(245,131,42,0.12);border:1px solid rgba(245,131,42,0.2);}
+
+    .card-hd-text h2{font-size:15px;font-weight:700;margin:0;}
+    .card-hd-text p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4;}
+    .card-bd{padding:20px 22px;}
+
+    /* ── FORM ── */
+    .field{margin-bottom:16px;}
+    .field label{
+      display:block;
+      font-size:11px;font-weight:600;
+      text-transform:uppercase;letter-spacing:0.06em;
+      color:var(--muted2);margin-bottom:7px;
+    }
+    .field input,.field select{
+      width:100%;
+      padding:11px 14px;
+      border-radius:var(--r3);
+      border:1px solid var(--border2);
+      background:rgba(255,255,255,0.04);
+      color:var(--text);
+      font-family:'DM Sans',sans-serif;
+      font-size:14px;
+      transition:border-color 0.2s,box-shadow 0.2s;
+      appearance:none;
+      -webkit-appearance:none;
+    }
+    .field input:focus,.field select:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px rgba(79,142,247,0.12);
+    }
+    .field select option{background:var(--bg2);}
+    .field input::placeholder{color:var(--muted2);}
+
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    @media(max-width:400px){.row2{grid-template-columns:1fr;}}
+
+    /* range */
+    .rng-wrap{position:relative;}
+    .rng-wrap input[type=range]{
+      -webkit-appearance:none;
+      width:100%;height:6px;
+      background:linear-gradient(to right,var(--accent) 0%,var(--accent) 35%,rgba(255,255,255,0.1) 35%,rgba(255,255,255,0.1) 100%);
+      border-radius:3px;border:none;padding:0;
+    }
+    .rng-wrap input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      width:18px;height:18px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 10px rgba(79,142,247,0.5);
+      cursor:pointer;
+    }
+    .rng-labels{
+      display:flex;justify-content:space-between;
+      font-size:12px;color:var(--muted);margin-top:6px;
+    }
+    .rng-labels strong{color:var(--accent);}
+
+    /* submit */
+    .btn-compute{
+      width:100%;margin-top:10px;
+      padding:15px;border:none;
+      border-radius:var(--r3);
+      background:var(--grad1);
+      color:#fff;
+      font-family:'DM Sans',sans-serif;
+      font-size:14px;font-weight:700;
+      letter-spacing:0.05em;text-transform:uppercase;
+      cursor:pointer;
+      box-shadow:0 10px 28px rgba(79,142,247,0.3);
+      transition:filter 0.2s,transform 0.15s;
+      display:flex;align-items:center;justify-content:center;gap:10px;
+    }
+    .btn-compute:hover{filter:brightness(1.1);transform:translateY(-2px);}
+    .btn-compute:active{transform:translateY(0);}
+    .btn-compute:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+    .form-note{
+      margin-top:10px;
+      font-size:11px;color:var(--muted2);
+      text-align:center;line-height:1.5;
+    }
+
+    /* ── RESULTS ── */
+    .res-empty{
+      padding:48px 24px;
+      text-align:center;
+    }
+    .res-empty .big-icon{font-size:48px;margin-bottom:16px;opacity:0.5;}
+    .res-empty p{color:var(--muted);font-size:14px;line-height:1.6;}
+
+    /* metrics */
+    .metrics-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-bottom:22px;
+    }
+    @media(max-width:500px){.metrics-grid{grid-template-columns:1fr;}}
+
+    .metric-tile{
+      background:var(--card2);
+      border:1px solid var(--border);
+      border-radius:var(--r2);
+      padding:16px;
+      transition:border-color 0.2s;
+    }
+    .metric-tile:hover{border-color:rgba(79,142,247,0.3);}
+    .metric-tile .mk{
+      font-size:10px;font-weight:700;
+      text-transform:uppercase;letter-spacing:0.08em;
+      color:var(--muted2);margin-bottom:8px;
+    }
+    .metric-tile .mv{
+      font-family:'Space Mono',monospace;
+      font-size:32px;font-weight:700;line-height:1;
+      background:var(--grad1);
+      -webkit-background-clip:text;background-clip:text;
+      color:transparent;
+    }
+    .metric-tile .mv.fire{
+      background:var(--grad3);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .metric-tile .mv.green-val{
+      background:var(--grad2);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .metric-tile .ms{
+      margin-top:6px;font-size:12px;color:var(--muted);line-height:1.3;
+    }
+
+    /* progress bar */
+    .pbar-bg{height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;margin-top:8px;}
+    .pbar-fill{height:100%;border-radius:2px;background:var(--grad1);transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1);}
+
+    /* section label */
+    .sec-lbl{
+      font-size:10px;font-weight:700;
+      text-transform:uppercase;letter-spacing:0.1em;
+      color:var(--muted2);margin:20px 0 10px;
+      display:flex;align-items:center;gap:10px;
+    }
+    .sec-lbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* data list */
+    .dl{list-style:none;}
+    .dl li{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;padding:10px 0;
+      border-bottom:1px solid var(--border);
+      font-size:13px;
+    }
+    .dl li:last-child{border-bottom:none;}
+    .dl .dk{color:var(--muted);}
+    .dl .dv{font-weight:700;font-size:13px;font-family:'Space Mono',monospace;}
+
+    /* AI plan */
+    .ai-plan-block{
+      background:var(--card2);
+      border:1px solid var(--border);
+      border-radius:var(--r2);
+      padding:18px;
+      margin-bottom:14px;
+      font-size:13px;
+      line-height:1.7;
+      color:var(--text);
+    }
+    .ai-plan-block h4{
+      font-family:'DM Serif Display',serif;
+      font-size:16px;margin-bottom:10px;
+      color:var(--text);
+    }
+    .ai-plan-block p{margin-bottom:8px;}
+    .ai-plan-block ul,.ai-plan-block ol{margin-left:18px;margin-bottom:8px;}
+    .ai-plan-block li{margin-bottom:4px;}
+    .ai-plan-block strong{color:var(--accent);font-weight:600;}
+    .ai-plan-block em{color:var(--green);}
+    .ai-plan-block .meal-name{
+      font-weight:700;color:var(--orange);
+      font-family:'DM Sans',sans-serif;
+    }
+    .ai-plan-block table{
+      width:100%;border-collapse:collapse;
+      font-size:12px;margin:10px 0;
+    }
+    .ai-plan-block table th{
+      background:rgba(255,255,255,0.05);
+      padding:8px 10px;text-align:left;
+      font-weight:600;color:var(--muted);
+      text-transform:uppercase;font-size:10px;letter-spacing:0.06em;
+    }
+    .ai-plan-block table td{
+      padding:8px 10px;
+      border-bottom:1px solid var(--border);
+    }
+    .ai-plan-block table tr:last-child td{border-bottom:none;}
+
+    /* workout row */
+    .wo-row{
+      display:flex;align-items:center;gap:12px;
+      padding:10px 0;border-bottom:1px solid var(--border);
+    }
+    .wo-row:last-child{border-bottom:none;}
+    .wo-ico{
+      width:34px;height:34px;flex-shrink:0;
+      border-radius:10px;
+      background:rgba(79,142,247,0.12);
+      border:1px solid rgba(79,142,247,0.2);
+      display:grid;place-items:center;font-size:14px;
+    }
+    .wo-name{font-size:13px;font-weight:500;flex:1;}
+    .wo-sets{font-size:12px;font-weight:700;color:var(--accent);font-family:'Space Mono',monospace;}
+
+    /* macro bar */
+    .macro-bar{
+      display:flex;height:10px;border-radius:5px;
+      overflow:hidden;margin:12px 0 6px;
+    }
+    .mp{background:var(--accent);transition:width 0.8s;}
+    .mf{background:var(--orange);transition:width 0.8s;}
+    .mc{background:var(--green);transition:width 0.8s;}
+
+    .macro-leg{display:flex;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap;}
+    .ml-i{display:flex;align-items:center;gap:5px;}
+    .ml-d{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+    /* banner */
+    .alert-banner{
+      margin-top:14px;padding:13px 16px;
+      border-radius:var(--r3);font-size:12px;
+      line-height:1.5;
+    }
+    .alert-banner.warn{
+      background:rgba(240,180,41,0.08);
+      border:1px solid rgba(240,180,41,0.3);
+      color:var(--yellow);
+    }
+    .alert-banner.danger{
+      background:rgba(232,68,90,0.08);
+      border:1px solid rgba(232,68,90,0.3);
+      color:var(--red);
+    }
+
+    /* user card */
+    .user-found{
+      background:rgba(39,201,143,0.06);
+      border:1px solid rgba(39,201,143,0.2);
+      border-radius:var(--r2);
+      padding:16px;
+      margin-bottom:14px;
+    }
+    .uf-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+    .badge-found{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 12px;border-radius:999px;
+      background:rgba(39,201,143,0.1);
+      border:1px solid rgba(39,201,143,0.3);
+      font-size:11px;font-weight:600;color:var(--green);
+    }
+    .badge-name{
+      padding:5px 12px;border-radius:999px;
+      border:1px solid var(--border2);
+      background:rgba(255,255,255,0.04);
+      font-size:12px;font-weight:700;
+    }
+
+    /* kv */
+    .kv{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+    .kv:last-child{border-bottom:none;}
+    .kv .k{color:var(--muted);}
+    .kv .v{font-weight:700;text-align:right;font-family:'Space Mono',monospace;font-size:12px;}
+
+    /* toolbar */
+    .tbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .btn-sm{
+      padding:8px 12px;
+      border:1px solid var(--border2);
+      border-radius:var(--r3);
+      background:rgba(255,255,255,0.04);
+      color:rgba(255,255,255,0.8);
+      font-family:'DM Sans',sans-serif;
+      font-size:12px;font-weight:600;
+      cursor:pointer;transition:background 0.2s;
+    }
+    .btn-sm:hover{background:rgba(255,255,255,0.08);}
+    .btn-sm.primary{
+      background:rgba(79,142,247,0.2);
+      border-color:rgba(79,142,247,0.4);
+      color:var(--accent);
+    }
+    .btn-sm.danger{
+      background:rgba(232,68,90,0.08);
+      border-color:rgba(232,68,90,0.3);
+      color:var(--red);
+    }
+    .btn-sm:disabled{opacity:0.4;cursor:not-allowed;}
+
+    /* loading spinner */
+    .spinner{
+      display:inline-block;
+      width:16px;height:16px;
+      border:2px solid rgba(255,255,255,0.2);
+      border-top-color:#fff;
+      border-radius:50%;
+      animation:spin 0.7s linear infinite;
+      flex-shrink:0;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .loading-state{
+      display:flex;flex-direction:column;align-items:center;
+      padding:48px 24px;gap:16px;
+    }
+    .loading-state .big-spinner{
+      width:40px;height:40px;
+      border:3px solid rgba(79,142,247,0.2);
+      border-top-color:var(--accent);
+      border-radius:50%;
+      animation:spin 0.8s linear infinite;
+    }
+    .loading-state p{color:var(--muted);font-size:14px;text-align:center;}
+    .loading-state .typing{
+      font-size:12px;color:var(--muted2);
+      animation:fadeInOut 1.5s infinite;
+    }
+    @keyframes fadeInOut{0%,100%{opacity:0.4;}50%{opacity:1;}}
+
+    /* tab sections */
+    .plan-tabs{
+      display:flex;gap:4px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      border-radius:var(--r3);
+      padding:3px;
+      margin-bottom:18px;
+    }
+    .ptab{
+      flex:1;padding:9px;border:none;
+      border-radius:6px;background:transparent;
+      color:var(--muted);
+      font-family:'DM Sans',sans-serif;
+      font-size:12px;font-weight:600;
+      cursor:pointer;transition:all 0.2s;
+    }
+    .ptab.active{
+      background:var(--card2);
+      color:var(--text);
+      border:1px solid var(--border2);
+    }
+
+    .plan-section{display:none;}
+    .plan-section.active{display:block;}
+
+    /* library */
+    .mono{font-family:'Space Mono',monospace;font-size:12px;}
+    .empty-msg{color:var(--muted);font-size:13px;line-height:1.6;padding:8px 0;}
+
+    /* scrollbar */
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px;}
+
+    /* animations */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    .fu{animation:fadeUp 0.45s ease forwards;}
+    .fu-1{animation:fadeUp 0.45s 0.08s ease both;}
+    .fu-2{animation:fadeUp 0.45s 0.16s ease both;}
+    .fu-3{animation:fadeUp 0.45s 0.24s ease both;}
+
+    @media(max-width:480px){
+      .login-right{padding:32px 24px;}
+      .lr-title{font-size:24px;}
+      .app-hero{grid-template-columns:1fr;padding:24px;}
+      .hero-visual{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     PAGE 1: LOGIN
+═══════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="login-shell">
+    <!-- Left -->
+    <div class="login-left">
+      <div class="ll-logo">
+        <div class="ll-logo-mark">💪</div>
+        <div>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;">FitTrack</span>
+          <span class="ll-logo-tag">Precision Fitness Intelligence</span>
+        </div>
+      </div>
+      <div class="ll-headline">
+        <h1>Your body.<br/>Your data.<br/><em>Your plan.</em></h1>
+        <p>Enter your metrics and receive a scientifically-grounded, AI-generated diet and workout plan tailored precisely to your goals and timeline.</p>
+      </div>
+      <div class="ll-metrics">
+        <div class="ll-metric"><div class="val">AI</div><div class="lab">Powered Plans</div></div>
+        <div class="ll-metric"><div class="val">100%</div><div class="lab">Personalised</div></div>
+        <div class="ll-metric"><div class="val">24/7</div><div class="lab">Available</div></div>
+      </div>
+    </div>
+    <!-- Right -->
+    <div class="login-right">
+      <div class="lr-title">Welcome back</div>
+      <p class="lr-sub">Sign in to access your personalised fitness plan and daily targets.</p>
+
+      <div class="tab-toggle">
+        <button class="active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <div id="formLogin">
+        <div class="f-group">
+          <label>Username or Email</label>
+          <input type="text" id="loginUser" placeholder="e.g. Ahmed" value="Ahmed"/>
+        </div>
+        <div class="f-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••" value="password"/>
+        </div>
+        <button class="btn-main" onclick="doLogin()">Sign In →</button>
+        <div class="divider-text">or continue with</div>
+        <div class="social-row">
+          <button class="btn-social-lg" onclick="doLogin()">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="btn-social-lg" onclick="doLogin()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Apple
+          </button>
+        </div>
+      </div>
+
+      <div id="formSignup" style="display:none">
+        <div class="f-row">
+          <div class="f-group"><label>First Name</label><input type="text" placeholder="Ahmed"/></div>
+          <div class="f-group"><label>Last Name</label><input type="text" placeholder="Khan"/></div>
+        </div>
+        <div class="f-group"><label>Username</label><input type="text" placeholder="ahmed_fit"/></div>
+        <div class="f-group"><label>Email</label><input type="email" placeholder="ahmed@email.com"/></div>
+        <div class="f-group"><label>Password</label><input type="password" placeholder="Create a strong password"/></div>
+        <button class="btn-main" onclick="doLogin()">Start My Journey →</button>
+      </div>
+
+      <p class="ln-foot" id="loginFooter">
+        Don't have an account? <a onclick="switchTab('signup')">Sign up free</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE 2: APP
+═══════════════════════════ -->
+<div id="page-app" class="page hidden">
+
+  <nav class="topnav">
+    <a class="nav-brand" href="#">
+      <div class="nav-mark">FT</div>
+      <span class="nav-name">FitTrack</span>
+    </a>
+    <div class="nav-sp"></div>
+    <div class="nav-pill"><div class="nav-dot"></div><span id="navStatus">AI Ready</span></div>
+    <div class="nav-avatar" id="navAvatar">A</div>
+    <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+  </nav>
+
+  <div class="app-wrap">
+
+    <!-- Hero -->
+    <header class="app-hero fu">
+      <div>
+        <div class="hero-greeting">Welcome back, <span id="heroName">Athlete</span></div>
+        <h2 class="hero-h">Your <span>personalised plan</span><br/>awaits. Let's get to work.</h2>
+        <div class="hero-tags">
+          <div class="htag"><span class="htag-dot"></span>AI Diet Plans</div>
+          <div class="htag"><span class="htag-dot"></span>Workout Routines</div>
+          <div class="htag"><span class="htag-dot"></span>Calorie & Macro Targets</div>
+          <div class="htag"><span class="htag-dot"></span>Goal-Driven Timeline</div>
+        </div>
+        <div class="hero-caution">Estimates only — always consult a healthcare professional</div>
+      </div>
+      <div class="hero-visual">
+        <div class="ring-vis">
+          <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8ef7"/><stop offset="1" stop-color="#7c5af5"/></linearGradient>
+              <linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27c98f"/><stop offset="1" stop-color="#4f8ef7"/></linearGradient>
+              <linearGradient id="rg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5832a"/><stop offset="1" stop-color="#f0b429"/></linearGradient>
+              <filter id="gl"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="url(#rg1)" stroke-width="10" stroke-dasharray="364" stroke-dashoffset="80" stroke-linecap="round" transform="rotate(-90 70 70)" filter="url(#gl)"/>
+            <circle cx="70" cy="70" r="43" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="8"/>
+            <circle cx="70" cy="70" r="43" fill="none" stroke="url(#rg2)" stroke-width="8" stroke-dasharray="270" stroke-dashoffset="70" stroke-linecap="round" transform="rotate(-90 70 70)" filter="url(#gl)"/>
+            <circle cx="70" cy="70" r="29" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="7"/>
+            <circle cx="70" cy="70" r="29" fill="none" stroke="url(#rg3)" stroke-width="7" stroke-dasharray="182" stroke-dashoffset="50" stroke-linecap="round" transform="rotate(-90 70 70)" filter="url(#gl)"/>
+            <text x="70" y="75" text-anchor="middle" font-size="18" fill="white">FT</text>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+
+      <!-- ── FORM CARD ── -->
+      <section class="card fu-1">
+        <div class="card-hd">
+          <div class="card-icon blue">PR</div>
+          <div class="card-hd-text">
+            <h2>Profile &amp; Goal</h2>
+            <p>Enter your data to generate a personalised plan powered by AI.</p>
+          </div>
+        </div>
+        <div class="card-bd">
+          <form id="form" onsubmit="handleSubmit(event)">
+            <div class="field">
+              <label>Full Name</label>
+              <input id="userName" type="text" placeholder="e.g. Ahmed Khan" value="Ahmed" required/>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label>Sex</label>
+                <select id="sex">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Age (years)</label>
+                <input id="age" type="number" min="16" max="90" value="30" required/>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label>Height (cm)</label>
+                <input id="height" type="number" min="120" max="230" value="175" required/>
+              </div>
+              <div class="field">
+                <label>Current Weight (kg)</label>
+                <input id="weight" type="number" min="35" max="250" step="0.1" value="82" required/>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label>Target Weight (kg)</label>
+                <input id="target" type="number" min="35" max="250" step="0.1" value="75" required/>
+              </div>
+              <div class="field">
+                <label>Weeks to Target</label>
+                <input id="weeks" type="number" min="1" max="104" value="12" required/>
+              </div>
+            </div>
+            <div class="field">
+              <label>Activity Level</label>
+              <select id="activity">
+                <option value="1.2">Sedentary — desk job, little/no exercise</option>
+                <option value="1.375" selected>Light — 1–3 workouts/week</option>
+                <option value="1.55">Moderate — 3–5 workouts/week</option>
+                <option value="1.725">Active — hard training or physical job</option>
+                <option value="1.9">Very Active — 2× training/day</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Running Share of Calorie Deficit</label>
+              <div class="rng-wrap">
+                <input id="runShare" type="range" min="20" max="60" value="35"
+                  oninput="document.getElementById('rsVal').textContent=this.value;updateRange(this)"/>
+              </div>
+              <div class="rng-labels">
+                Running covers <strong><span id="rsVal">35</span>%</strong>&nbsp;|&nbsp;rest from diet
+              </div>
+            </div>
+            <button type="submit" class="btn-compute" id="computeBtn">
+              <span id="btnIcon">GO</span>
+              <span id="btnLabel">Generate My Plan</span>
+            </button>
+            <p class="form-note">Generated by backend engine and saved securely on server storage.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── RESULTS CARD ── -->
+      <section class="card fu-2" aria-live="polite">
+        <div class="card-hd">
+          <div class="card-icon green">PL</div>
+          <div class="card-hd-text">
+            <h2>Your Personalised Plan</h2>
+            <p id="resSubtitle">Fill in your details and click Generate to get your full AI-powered plan.</p>
+          </div>
+        </div>
+        <div class="card-bd" id="resultsBody">
+          <div class="res-empty">
+            <div class="big-icon">PLAN</div>
+            <p>Enter your profile details on the left and click <strong>Generate My Plan</strong> to receive a complete AI-generated diet and workout plan personalised to your exact goals.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+const currentState = { latestPlan: null };
+
+function switchTab(t){
+  document.getElementById("tabLogin").classList.toggle("active", t === "login");
+  document.getElementById("tabSignup").classList.toggle("active", t === "signup");
+  document.getElementById("formLogin").style.display = t === "login" ? "" : "none";
+  document.getElementById("formSignup").style.display = t === "signup" ? "" : "none";
+  document.getElementById("loginFooter").innerHTML = t === "login"
+    ? "Don't have an account? <a onclick=\"switchTab('signup')\">Sign up free</a>"
+    : "Already have an account? <a onclick=\"switchTab('login')\">Sign in</a>";
+}
+
+function doLogin(){
+  const name = document.getElementById("loginUser").value.trim() || "Athlete";
+  document.getElementById("page-login").classList.add("hidden");
+  document.getElementById("page-app").classList.remove("hidden");
+  document.getElementById("heroName").textContent = name;
+  document.getElementById("navAvatar").textContent = name.charAt(0).toUpperCase();
+  document.getElementById("userName").value = name;
+}
+
+function doLogout(){
+  document.getElementById("page-app").classList.add("hidden");
+  document.getElementById("page-login").classList.remove("hidden");
+}
+
+function updateRange(el){
+  const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+  el.style.background = `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, rgba(255,255,255,0.1) ${pct}%, rgba(255,255,255,0.1) 100%)`;
+}
+
+(function initRange(){
+  const slider = document.getElementById("runShare");
+  if (slider) updateRange(slider);
+})();
+
+function readForm(){
+  return {
+    name: document.getElementById("userName").value.trim(),
+    sex: document.getElementById("sex").value,
+    age: Number(document.getElementById("age").value),
+    height: Number(document.getElementById("height").value),
+    weight: Number(document.getElementById("weight").value),
+    targetWeight: Number(document.getElementById("target").value),
+    targetWeeks: Number(document.getElementById("weeks").value),
+    activityLevel: Number(document.getElementById("activity").value),
+  };
+}
+
+function validateInput(input){
+  if (!input.name) return "Name is required.";
+  if (input.weight <= 0 || input.targetWeight <= 0) return "Weight values must be valid.";
+  if (input.height <= 0 || input.age <= 0 || input.targetWeeks <= 0) return "Height, age, and target weeks must be valid.";
+  if (input.activityLevel <= 0) return "Select a valid activity level.";
+  return null;
+}
+
+async function apiRequest(url, options){
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed.");
+  }
+  return data;
+}
+
+function renderPlan(plan, profile){
+  const calories = plan.calories;
+  const diet = plan.diet;
+  const workout = plan.workout;
+  const workoutDays = Object.keys(workout);
+
+  return `
+    <div class="plan-tabs">
+      <button class="ptab active" onclick="switchPlanTab('overview', this)">Overview</button>
+      <button class="ptab" onclick="switchPlanTab('diet', this)">Diet Plan</button>
+      <button class="ptab" onclick="switchPlanTab('workout', this)">Workout Plan</button>
+    </div>
+
+    <div class="plan-section active" id="ps-overview">
+      <div class="metrics-grid">
+        <div class="metric-tile"><div class="mk">BMI</div><div class="mv">${calories.bmi}</div></div>
+        <div class="metric-tile"><div class="mk">BMR</div><div class="mv">${calories.bmr}</div><div class="ms">kcal/day</div></div>
+        <div class="metric-tile"><div class="mk">Daily Calories</div><div class="mv">${calories.dailyCalories}</div><div class="ms">target kcal/day</div></div>
+        <div class="metric-tile"><div class="mk">Maintenance</div><div class="mv">${calories.maintenanceCalories}</div><div class="ms">kcal/day</div></div>
+      </div>
+      <div class="sec-lbl">Goal Summary</div>
+      <ul class="dl">
+        <li><span class="dk">Name</span><span class="dv">${profile.name}</span></li>
+        <li><span class="dk">Current Weight</span><span class="dv">${profile.weight} kg</span></li>
+        <li><span class="dk">Target Weight</span><span class="dv">${profile.targetWeight} kg</span></li>
+        <li><span class="dk">Target Timeline</span><span class="dv">${profile.targetWeeks} weeks</span></li>
+      </ul>
+    </div>
+
+    <div class="plan-section" id="ps-diet">
+      <div class="ai-plan-block">
+        <h4>Daily Diet Plan</h4>
+        <ul>
+          <li><strong>Breakfast:</strong> ${diet.breakfast}</li>
+          <li><strong>Lunch:</strong> ${diet.lunch}</li>
+          <li><strong>Dinner:</strong> ${diet.dinner}</li>
+          <li><strong>Snacks:</strong> ${diet.snacks}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="plan-section" id="ps-workout">
+      <div class="ai-plan-block">
+        <h4>Weekly Workout Split</h4>
+        ${workoutDays.map((day) => `
+          <p><strong>${day}</strong></p>
+          <ul>
+            ${workout[day].map((entry) => `<li>${entry.exercise} - ${entry.sets} sets x ${entry.reps}</li>`).join("")}
+          </ul>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function switchPlanTab(name, btn){
+  document.querySelectorAll(".ptab").forEach((item) => item.classList.remove("active"));
+  document.querySelectorAll(".plan-section").forEach((item) => item.classList.remove("active"));
+  btn.classList.add("active");
+  const section = document.getElementById(`ps-${name}`);
+  if (section) section.classList.add("active");
+}
+
+function showError(message){
+  document.getElementById("resultsBody").innerHTML = `<div class="alert-banner danger">${message}</div>`;
+}
+
+function showSuccess(message){
+  document.getElementById("resSubtitle").textContent = message;
+}
+
+async function handleSubmit(event){
+  event.preventDefault();
+  const input = readForm();
+  const validationError = validateInput(input);
+  if (validationError) {
+    showError(validationError);
+    return;
+  }
+
+  const button = document.getElementById("computeBtn");
+  button.disabled = true;
+  document.getElementById("btnIcon").innerHTML = "<span class='spinner'></span>";
+  document.getElementById("btnLabel").textContent = "Generating Plan...";
+  document.getElementById("navStatus").textContent = "Generating...";
+  document.getElementById("resSubtitle").textContent = `Generating plan for ${input.name}...`;
+  document.getElementById("resultsBody").innerHTML = `
+    <div class="loading-state">
+      <div class="big-spinner"></div>
+      <p>Building your personalised plan from backend...</p>
+    </div>
+  `;
+
+  try {
+    const generated = await apiRequest("/generate-plan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+
+    await apiRequest("/save-plan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...input, plan: generated.plan }),
+    });
+
+    currentState.latestPlan = { profile: input, plan: generated.plan };
+    document.getElementById("resultsBody").innerHTML = renderPlan(generated.plan, input);
+    document.getElementById("resSubtitle").textContent = `Plan generated and saved for ${input.name}`;
+    document.getElementById("navStatus").textContent = "Plan Ready";
+    showSuccess("Plan saved successfully.");
+  } catch (error) {
+    showError(error.message);
+    document.getElementById("navStatus").textContent = "Error";
+  } finally {
+    button.disabled = false;
+    document.getElementById("btnIcon").textContent = "GO";
+    document.getElementById("btnLabel").textContent = "Generate My Plan";
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+{
+  "plans": [
+    {
+      "name": "John",
+      "weight": 70,
+      "targetWeight": 65,
+      "targetWeeks": 8,
+      "height": 175,
+      "age": 30,
+      "activityLevel": 1.55,
+      "plan": {
+        "diet": {
+          "breakfast": "Oats bowl with milk, banana, and almonds (~467 kcal)",
+          "lunch": "Grilled chicken/tofu bowl with brown rice and mixed vegetables (~560 kcal)",
+          "dinner": "Lean protein with quinoa/roti, salad, and steamed greens (~560 kcal)",
+          "snacks": "Greek yogurt, fruit, and nuts spread through the day (~281 kcal)"
+        },
+        "workout": {
+          "Monday": [
+            {
+              "exercise": "Barbell Squat",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Walking Lunges",
+              "sets": 3,
+              "reps": "12/leg"
+            },
+            {
+              "exercise": "Plank",
+              "sets": 3,
+              "reps": "45 sec"
+            }
+          ],
+          "Tuesday": [
+            {
+              "exercise": "Bench Press",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Incline Dumbbell Press",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "exercise": "Tricep Pushdown",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ],
+          "Wednesday": [
+            {
+              "exercise": "Brisk Walk / Jog",
+              "sets": 1,
+              "reps": "30-40 min"
+            },
+            {
+              "exercise": "Mobility Flow",
+              "sets": 2,
+              "reps": "15 min"
+            },
+            {
+              "exercise": "Core Circuit",
+              "sets": 3,
+              "reps": "12 reps each"
+            }
+          ],
+          "Thursday": [
+            {
+              "exercise": "Deadlift",
+              "sets": 4,
+              "reps": "6-8"
+            },
+            {
+              "exercise": "Lat Pulldown",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "exercise": "Seated Row",
+              "sets": 3,
+              "reps": "10-12"
+            }
+          ],
+          "Friday": [
+            {
+              "exercise": "Overhead Press",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Lateral Raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "exercise": "Bicep Curl",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ],
+          "Saturday": [
+            {
+              "exercise": "Cycling / HIIT",
+              "sets": 1,
+              "reps": "25-30 min"
+            },
+            {
+              "exercise": "Bodyweight Circuit",
+              "sets": 4,
+              "reps": "10-15 reps each"
+            },
+            {
+              "exercise": "Stretching",
+              "sets": 1,
+              "reps": "15 min"
+            }
+          ],
+          "Sunday": [
+            {
+              "exercise": "Rest and Recovery",
+              "sets": 1,
+              "reps": "Light walk + hydration"
+            }
+          ]
+        },
+        "calories": {
+          "bmi": 22.9,
+          "bmr": 1649,
+          "dailyCalories": 1868,
+          "maintenanceCalories": 2556
+        }
+      },
+      "updatedAt": "2026-04-13T18:01:55.209Z"
+    },
+    {
+      "name": "Ahmed",
+      "weight": 80,
+      "targetWeight": 76.3,
+      "targetWeeks": 7,
+      "height": 175,
+      "age": 36,
+      "activityLevel": 1.375,
+      "plan": {
+        "diet": {
+          "breakfast": "Oats bowl with milk, banana, and almonds (~446 kcal)",
+          "lunch": "Grilled chicken/tofu bowl with brown rice and mixed vegetables (~535 kcal)",
+          "dinner": "Lean protein with quinoa/roti, salad, and steamed greens (~535 kcal)",
+          "snacks": "Greek yogurt, fruit, and nuts spread through the day (~266 kcal)"
+        },
+        "workout": {
+          "Monday": [
+            {
+              "exercise": "Barbell Squat",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Walking Lunges",
+              "sets": 3,
+              "reps": "12/leg"
+            },
+            {
+              "exercise": "Plank",
+              "sets": 3,
+              "reps": "45 sec"
+            }
+          ],
+          "Tuesday": [
+            {
+              "exercise": "Bench Press",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Incline Dumbbell Press",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "exercise": "Tricep Pushdown",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ],
+          "Wednesday": [
+            {
+              "exercise": "Brisk Walk / Jog",
+              "sets": 1,
+              "reps": "30-40 min"
+            },
+            {
+              "exercise": "Mobility Flow",
+              "sets": 2,
+              "reps": "15 min"
+            },
+            {
+              "exercise": "Core Circuit",
+              "sets": 3,
+              "reps": "12 reps each"
+            }
+          ],
+          "Thursday": [
+            {
+              "exercise": "Deadlift",
+              "sets": 4,
+              "reps": "6-8"
+            },
+            {
+              "exercise": "Lat Pulldown",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "exercise": "Seated Row",
+              "sets": 3,
+              "reps": "10-12"
+            }
+          ],
+          "Friday": [
+            {
+              "exercise": "Overhead Press",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Lateral Raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "exercise": "Bicep Curl",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ],
+          "Saturday": [
+            {
+              "exercise": "Cycling / HIIT",
+              "sets": 1,
+              "reps": "25-30 min"
+            },
+            {
+              "exercise": "Bodyweight Circuit",
+              "sets": 4,
+              "reps": "10-15 reps each"
+            },
+            {
+              "exercise": "Stretching",
+              "sets": 1,
+              "reps": "15 min"
+            }
+          ],
+          "Sunday": [
+            {
+              "exercise": "Rest and Recovery",
+              "sets": 1,
+              "reps": "Light walk + hydration"
+            }
+          ]
+        },
+        "calories": {
+          "bmi": 26.1,
+          "bmr": 1719,
+          "dailyCalories": 1782,
+          "maintenanceCalories": 2363
+        }
+      },
+      "updatedAt": "2026-04-13T18:13:37.442Z"
+    },
+    {
+      "name": "Ravi",
+      "weight": 90,
+      "targetWeight": 74,
+      "targetWeeks": 10,
+      "height": 175,
+      "age": 30,
+      "activityLevel": 1.725,
+      "plan": {
+        "diet": {
+          "breakfast": "Oats bowl with milk, banana, and almonds (~357 kcal)",
+          "lunch": "Grilled chicken/tofu bowl with brown rice and mixed vegetables (~429 kcal)",
+          "dinner": "Lean protein with quinoa/roti, salad, and steamed greens (~429 kcal)",
+          "snacks": "Greek yogurt, fruit, and nuts spread through the day (~214 kcal)"
+        },
+        "workout": {
+          "Monday": [
+            {
+              "exercise": "Barbell Squat",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Walking Lunges",
+              "sets": 3,
+              "reps": "12/leg"
+            },
+            {
+              "exercise": "Plank",
+              "sets": 3,
+              "reps": "45 sec"
+            }
+          ],
+          "Tuesday": [
+            {
+              "exercise": "Bench Press",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Incline Dumbbell Press",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "exercise": "Tricep Pushdown",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ],
+          "Wednesday": [
+            {
+              "exercise": "Brisk Walk / Jog",
+              "sets": 1,
+              "reps": "30-40 min"
+            },
+            {
+              "exercise": "Mobility Flow",
+              "sets": 2,
+              "reps": "15 min"
+            },
+            {
+              "exercise": "Core Circuit",
+              "sets": 3,
+              "reps": "12 reps each"
+            }
+          ],
+          "Thursday": [
+            {
+              "exercise": "Deadlift",
+              "sets": 4,
+              "reps": "6-8"
+            },
+            {
+              "exercise": "Lat Pulldown",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "exercise": "Seated Row",
+              "sets": 3,
+              "reps": "10-12"
+            }
+          ],
+          "Friday": [
+            {
+              "exercise": "Overhead Press",
+              "sets": 4,
+              "reps": "8-10"
+            },
+            {
+              "exercise": "Lateral Raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "exercise": "Bicep Curl",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ],
+          "Saturday": [
+            {
+              "exercise": "Cycling / HIIT",
+              "sets": 1,
+              "reps": "25-30 min"
+            },
+            {
+              "exercise": "Bodyweight Circuit",
+              "sets": 4,
+              "reps": "10-15 reps each"
+            },
+            {
+              "exercise": "Stretching",
+              "sets": 1,
+              "reps": "15 min"
+            }
+          ],
+          "Sunday": [
+            {
+              "exercise": "Rest and Recovery",
+              "sets": 1,
+              "reps": "Light walk + hydration"
+            }
+          ]
+        },
+        "calories": {
+          "bmi": 29.4,
+          "bmr": 1849,
+          "dailyCalories": 1429,
+          "maintenanceCalories": 3189
+        }
+      },
+      "updatedAt": "2026-04-13T18:07:42.183Z"
+    }
+  ]
+}
